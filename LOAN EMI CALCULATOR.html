@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ========== SEO META TAGS ========== -->
+    <title>EMI Calculator India – Home Loan, Car & Personal Loan | With Prepayment & Graph</title>
+    <meta name="description" content="Free EMI Calculator for Home Loan, Car Loan & Personal Loan in India. Calculate monthly EMI, total interest, compare two loan options, and add lump sum prepayments. Instant results with visual graphs.">
+    <meta name="keywords" content="EMI calculator, EMI calculator India, home loan EMI calculator, car loan EMI calculator, personal loan EMI calculator, loan calculator, monthly EMI, loan interest calculator, prepayment calculator, loan comparison, mortgage calculator India, housing loan calculator, SBI EMI calculator, HDFC EMI calculator, loan repayment calculator, EMI with graph, lump sum prepayment, loan tenure calculator">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="EMI Calculator Pro">
+    <link rel="canonical" href="https://yourwebsite.com/emi-calculator">
+
+    <!-- Open Graph (for WhatsApp, Facebook, LinkedIn sharing) -->
+    <meta property="og:title" content="EMI Calculator India – Home, Car & Personal Loan">
+    <meta property="og:description" content="Calculate your EMI instantly. Compare loan options, add prepayments, and see visual graphs. Free & accurate EMI Calculator for Indian loans.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourwebsite.com/emi-calculator">
+    <meta property="og:locale" content="en_IN">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="EMI Calculator India – Home, Car & Personal Loan">
+    <meta name="twitter:description" content="Free EMI calculator with prepayment, loan comparison & graphs. Calculate home loan, car loan, personal loan EMI instantly.">
+
+    <!-- JSON-LD Structured Data (Google Rich Results) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "EMI Calculator India",
+      "description": "Free online EMI calculator for home loan, car loan, and personal loan in India. Supports prepayment, loan comparison, and visual repayment graphs.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "inLanguage": "en-IN",
+      "keywords": "EMI calculator, home loan, car loan, personal loan, India"
+    }
+    </script>
+    <!-- ===================================== -->
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f4f8; color: #333; margin: 0; padding: 20px; display: flex; justify-content: center; }
+        .container { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); max-width: 1150px; width: 100%; display: flex; gap: 30px; flex-wrap: wrap; }
+        .inputs-section { flex: 1; min-width: 300px; }
+        .graph-section { flex: 2; min-width: 300px; display: flex; flex-direction: column; }
+        
+        h2 { color: #102a43; margin-top: 0; border-bottom: 2px solid #f0f4f8; padding-bottom: 10px;}
+        h3 { color: #334e68; font-size: 16px; margin-bottom: 10px; text-align: center; }
+        
+        .form-group { margin-bottom: 25px; background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid #e2e8f0; }
+        .prepay-group { background: #fffbeb; border-color: #fde68a; }
+        label { display: block; font-weight: bold; margin-bottom: 8px; color: #334e68; }
+        
+        input[type="text"], input[type="number"], input[type="range"], select { width: 100%; box-sizing: border-box; }
+        input[type="text"], input[type="number"], select { padding: 10px; border: 1px solid #bcccdc; border-radius: 6px; font-size: 16px; font-weight: bold; color: #102a43; }
+        select { font-size: 14px; font-weight: normal; margin-top: 8px; cursor: pointer; }
+        
+        .slider-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+        .slider-val { font-weight: bold; color: #0284c7; background: #e0f2fe; padding: 2px 8px; border-radius: 4px; }
+        
+        .month-slider-container { margin-top: 15px; opacity: 0.4; transition: opacity 0.3s; }
+        .month-slider-container.active { opacity: 1; }
+        .month-label { font-size: 13px; color: #64748b; cursor: pointer; display: flex; align-items: center; gap: 5px;}
+        
+        .prepay-row { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+        .prepay-row input { padding: 8px; font-size: 14px; }
+        .prepay-num { font-weight: bold; color: #b45309; width: 20px; text-align: right; font-size: 13px;}
+        .rule-note { font-size: 12px; color: #16a34a; font-weight: bold; margin-top: 10px; display: flex; align-items: center; gap: 5px;}
+        
+        .compare-toggle-container { background: #f0f4f8; padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed #94a3b8; }
+        .compare-toggle { font-weight: bold; cursor: pointer; color: #102a43; font-size: 16px;}
+        .hidden { display: none !important; }
+        
+        .radio-group { display: flex; gap: 15px; margin-top: 15px; }
+        .radio-group label { font-weight: normal; font-size: 14px; cursor: pointer; }
+
+        .option2-style { background-color: #f0f9ff; border: 1px solid #bae6fd; padding: 15px; margin-top: 15px; border-radius: 8px; }
+        .badge { background: #0ea5e9; color: white; padding: 2px 6px; border-radius: 4px; font-size: 11px; text-transform: uppercase;}
+
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+        .stat-card { background: white; padding: 15px; border-radius: 8px; text-align: center; border: 1px solid #e4e9f2; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+        .stat-card h4 { margin: 0; font-size: 13px; color: #627d98; text-transform: uppercase; }
+        .stat-card .amt { font-size: 22px; font-weight: bold; color: #102a43; margin-top: 5px; }
+        .stat-card.primary { background: #f0f9ff; border-color: #bae6fd; }
+        .stat-card.primary .amt { color: #0284c7; font-size: 26px; }
+        .stat-card.full-width { grid-column: span 2; background: #ecfdf5; border-color: #a7f3d0; }
+        .breakdown { font-size: 13px; color: #065f46; margin-top: 5px; font-weight: 500; background: #d1fae5; display: inline-block; padding: 4px 10px; border-radius: 20px;}
+        
+        .diff-container { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #cbd5e1; text-align: left; font-size: 13px;}
+        .opt2-total { font-weight: bold; color: #0ea5e9; margin-bottom: 4px;}
+        .diff-text { font-weight: bold; padding: 3px 6px; border-radius: 4px; display: inline-block;}
+        .diff-save { background: #d1fae5; color: #065f46; }
+        .diff-cost { background: #ffe4e6; color: #be123c; }
+
+        .canvas-container { margin-bottom: 20px; background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; position: relative;}
+        canvas { width: 100%; height: 280px; display: block; }
+        .legend { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-top: 5px; font-size: 12px; }
+        .legend-item { display: flex; align-items: center; gap: 5px; font-weight: 500; }
+        .color-box { width: 12px; height: 12px; border-radius: 2px; }
+
+        #time-saved-badge:not(.hidden) { display: inline-block; }
+
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .container { padding: 15px; gap: 15px; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .stat-card.full-width { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+<noscript>
+    <div style="font-family: sans-serif; text-align: center; padding: 40px; color: #334e68;">
+        <h2>JavaScript Required</h2>
+        <p>This EMI Calculator needs JavaScript to work. Please enable JavaScript in your browser settings and reload the page.</p>
+    </div>
+</noscript>
+
+<div class="container">
+    <div class="inputs-section">
+        <h1 style="font-size: 20px; color: #102a43; margin-top: 0; margin-bottom: 4px;">EMI Calculator</h1>
+        <p style="font-size: 13px; color: #627d98; margin-top: 0; border-bottom: 2px solid #f0f4f8; padding-bottom: 10px; margin-bottom: 20px;">Home Loan · Car Loan · Personal Loan</p>
+        <h2 style="font-size: 15px; margin-top: 0; border-bottom: none; padding-bottom: 0; margin-bottom: 15px;">Loan Details</h2>
+        
+        <div class="form-group">
+            <label for="amount">Original Loan Amount (₹)</label>
+            <input type="text" id="amount" class="comma-input" data-value="1000000" value="10,00,000">
+        </div>
+
+        <div class="form-group">
+            <div class="slider-header">
+                <label for="rate1">Interest Rate (%)</label>
+                <span class="slider-val" id="rate1-val">8.50%</span>
+            </div>
+            <input type="range" id="rate1" min="5" max="14" step="0.05" value="8.50">
+            
+            <label for="freq1" style="font-size: 12px; margin-top: 10px;">Bank's Compounding Method:</label>
+            <select id="freq1">
+                <option value="monthly" selected>Monthly</option>
+                <option value="quarterly">Quarterly</option>
+                <option value="half-yearly">Half-Yearly</option>
+                <option value="yearly">Yearly</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <div class="slider-header">
+                <label for="years1">Time to Repay (Years)</label>
+                <span class="slider-val" id="years1-val">10 Yrs</span>
+            </div>
+            <input type="range" id="years1" min="1" max="25" step="1" value="10">
+            
+            <div class="month-slider-container" id="month1-container">
+                <label class="month-label">
+                    <input type="checkbox" id="enable-month1"> Add extra months?
+                </label>
+                <div class="slider-header" style="margin-top: 5px;">
+                    <span style="font-size: 13px;">Months</span>
+                    <span class="slider-val" id="months1-val" style="font-size: 12px;">0 Mos</span>
+                </div>
+                <input type="range" id="months1" min="0" max="11" step="1" value="0" disabled>
+            </div>
+        </div>
+
+        <div class="form-group prepay-group">
+            <label class="compare-toggle">
+                <input type="checkbox" id="enable-prepay"> Add Lump Sum Prepayments?
+            </label>
+            <p style="margin: 5px 0 10px 25px; font-size: 12px; color: #b45309;">Add up to 10 extra payments to finish your loan early.</p>
+            
+            <div id="prepay-settings" class="hidden">
+                <div style="display:flex; gap:10px; font-size:12px; color:#64748b; margin-bottom:8px;">
+                    <span style="width:20px;"></span>
+                    <span style="flex:1;">Amount (₹)</span>
+                    <span style="flex:1;">At Month No.</span>
+                </div>
+                <div id="prepay-list">
+                    </div>
+                <div class="rule-note">
+                    ✓ EMI stays fixed. Loan duration will reduce.
+                </div>
+            </div>
+        </div>
+
+        <div class="compare-toggle-container">
+            <label class="compare-toggle">
+                <input type="checkbox" id="enable-compare"> Compare with "Option 2"
+            </label>
+            
+            <div id="compare-settings" class="hidden">
+                <div class="radio-group">
+                    <label><input type="radio" name="compType" value="rate" checked> Change Interest Rate</label>
+                    <label><input type="radio" name="compType" value="time"> Change Time Period</label>
+                </div>
+
+                <div id="compare-rate-group" class="option2-style">
+                    <div class="slider-header">
+                        <label>Option 2 Rate <span class="badge">Option 2</span></label>
+                        <span class="slider-val" id="rate2-val">9.00%</span>
+                    </div>
+                    <input type="range" id="rate2" min="5" max="14" step="0.05" value="9.00">
+                </div>
+
+                <div id="compare-years-group" class="option2-style hidden">
+                    <div class="slider-header">
+                        <label>Option 2 Time <span class="badge">Option 2</span></label>
+                        <span class="slider-val" id="years2-val">12 Yrs</span>
+                    </div>
+                    <input type="range" id="years2" min="1" max="25" step="1" value="12">
+                    <div class="slider-header" style="margin-top: 10px;">
+                        <span style="font-size: 13px;">Months</span>
+                        <span class="slider-val" id="months2-val" style="font-size: 12px;">0 Mos</span>
+                    </div>
+                    <input type="range" id="months2" min="0" max="11" step="1" value="0">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="graph-section">
+        <div class="stats-grid">
+            <div class="stat-card primary">
+                <h4>Monthly Payment (EMI)</h4>
+                <div class="amt" id="stat-emi">₹0</div>
+                <div id="diff-emi" class="diff-container hidden"></div>
+            </div>
+            <div class="stat-card">
+                <h4>Total Bank Fee (Interest)</h4>
+                <div class="amt" id="stat-interest">₹0</div>
+                <div id="diff-interest" class="diff-container hidden"></div>
+            </div>
+            <div class="stat-card full-width">
+                <h4>Final Amount to be Paid</h4>
+                <div class="amt" id="stat-total">₹0</div>
+                <div class="breakdown" id="stat-breakdown">₹0 (Loan) + ₹0 (Interest)</div>
+                <div id="time-saved-badge" class="hidden" style="margin-top: 10px; font-weight: bold; color: #b45309; background: #fef3c7; padding: 4px 10px; border-radius: 4px;"></div>
+                <div id="diff-total" class="diff-container hidden" style="text-align: center;"></div>
+            </div>
+        </div>
+        
+        <div class="canvas-container">
+            <h3>Loan Left to Pay Over Time</h3>
+            <canvas id="balanceChart" width="650" height="280"></canvas>
+            <div class="legend" id="bal-legend">
+                <div class="legend-item"><div class="color-box" style="background: #0284c7;"></div> Option 1</div>
+                <div id="leg-bal-2" class="legend-item hidden"><div class="color-box" style="background: #0ea5e9; border: 2px dashed #000; box-sizing: border-box;"></div> Option 2</div>
+                <div id="leg-bal-prepay" class="legend-item hidden"><div class="color-box" style="background: #d97706;"></div> Lump Sum Drops</div>
+            </div>
+        </div>
+
+        <div class="canvas-container">
+            <h3>Total Bank Fee (Interest) Paid Over Time</h3>
+            <canvas id="interestChart" width="650" height="280"></canvas>
+            <div class="legend" id="int-legend">
+                <div class="legend-item"><div class="color-box" style="background: #e11d48;"></div> Option 1</div>
+                <div id="leg-int-orig" class="legend-item hidden"><div class="color-box" style="background: #94a3b8; border: 2px dashed #000; box-sizing: border-box;"></div> Original Interest (Without Prepay)</div>
+                <div id="leg-int-2" class="legend-item hidden"><div class="color-box" style="background: #fb7185; border: 2px dashed #000; box-sizing: border-box;"></div> Option 2</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 1. Generate 10 Prepayment Rows Dynamically
+    const prepayList = document.getElementById('prepay-list');
+    for(let i=1; i<=10; i++) {
+        const row = document.createElement('div');
+        row.className = `prepay-row ${i > 1 ? 'hidden' : ''}`;
+        row.id = `prepay-row-${i}`;
+        row.innerHTML = `
+            <div class="prepay-num">#${i}</div>
+            <input type="text" id="prepay-amt-${i}" class="comma-input prepay-amt" data-value="0" placeholder="e.g. 50,000">
+            <input type="number" id="prepay-month-${i}" class="prepay-month" min="1" placeholder="Month No.">
+        `;
+        prepayList.appendChild(row);
+    }
+
+    // 2. Formatters & Input Handling
+    const currencyFormatter = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+    
+    // Helper to format months into (Years, Months) text cleanly
+    function formatYM(totalMonths) {
+        const y = Math.floor(totalMonths / 12);
+        const m = totalMonths % 12;
+        if (y > 0 && m > 0) return `${y}Y ${m}M`;
+        if (y > 0) return `${y}Y`;
+        return `${m}M`;
+    }
+
+    function attachCommaFormatter(input) {
+        input.addEventListener('input', function(e) {
+            let rawVal = e.target.value.replace(/[^0-9]/g, '');
+            if(rawVal === '') rawVal = '0';
+            let num = parseInt(rawVal, 10);
+            e.target.value = num === 0 ? '' : new Intl.NumberFormat('en-IN').format(num);
+            e.target.dataset.value = num;
+            
+            if (num > 0 && input.classList.contains('prepay-amt')) {
+                const rowNum = parseInt(input.id.split('-')[2]);
+                if(rowNum < 10) document.getElementById(`prepay-row-${rowNum + 1}`).classList.remove('hidden');
+            }
+            runCalculator();
+        });
+    }
+    document.querySelectorAll('.comma-input').forEach(attachCommaFormatter);
+    document.querySelectorAll('.prepay-month').forEach(el => el.addEventListener('input', runCalculator));
+
+    // 3. DOM Elements
+    const amountIn = document.getElementById('amount');
+    const rate1In = document.getElementById('rate1'), freq1In = document.getElementById('freq1');
+    const years1In = document.getElementById('years1'), months1In = document.getElementById('months1');
+    const enableMonth1 = document.getElementById('enable-month1'), month1Container = document.getElementById('month1-container');
+    
+    const prepayCheck = document.getElementById('enable-prepay'), prepaySettings = document.getElementById('prepay-settings');
+
+    const compareCheck = document.getElementById('enable-compare');
+    // compareSettings element accessed directly where needed
+    const compRadios = document.getElementsByName('compType');
+    const compareRateGroup = document.getElementById('compare-rate-group'), compareYearsGroup = document.getElementById('compare-years-group');
+    const rate2In = document.getElementById('rate2'), years2In = document.getElementById('years2'), months2In = document.getElementById('months2');
+
+    // ---- Canvas DPI Fix: makes graphs crisp on Retina/high-DPI screens ----
+    function setupCanvas(canvas) {
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        // Guard: if layout hasn't happened yet rect.width could be 0 — fall back to offsetWidth
+        const cssW = rect.width || canvas.offsetWidth || 650;
+        canvas.width  = cssW * dpr;
+        canvas.height = 280 * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); // absolute set — avoids accumulation on repeated calls
+        return ctx;
+    }
+
+    const canvasBal = document.getElementById('balanceChart');
+    const canvasInt = document.getElementById('interestChart');
+    let ctxBal, ctxInt;
+
+    // Re-setup on window resize so graphs don't get blurry when browser window changes.
+    // Debounced: waits 150ms after the user stops resizing before doing the expensive work.
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+            ctxBal = setupCanvas(canvasBal);
+            ctxInt = setupCanvas(canvasInt);
+            runCalculator();
+        }, 150);
+    });
+
+    // CRITICAL FIX: run setup AFTER the browser has fully laid out the page.
+    // Using window 'load' (not just DOMContentLoaded) guarantees getBoundingClientRect
+    // returns the real rendered width and not 0.
+    // Also guard against cached pages where 'load' already fired before this script ran.
+    function initCanvases() {
+        ctxBal = setupCanvas(canvasBal);
+        ctxInt = setupCanvas(canvasInt);
+        runCalculator();
+    }
+
+    if (document.readyState === 'complete') {
+        // Page already fully loaded (e.g. from browser cache) — run immediately
+        initCanvases();
+    } else {
+        window.addEventListener('load', initCanvases);
+    }
+
+
+    // 4. UI Interactions
+    enableMonth1.addEventListener('change', (e) => {
+        months1In.disabled = !e.target.checked;
+        e.target.checked ? month1Container.classList.add('active') : (month1Container.classList.remove('active'), months1In.value = 0);
+        updateMaxPrepayMonth(); runCalculator();
+    });
+
+    prepayCheck.addEventListener('change', (e) => {
+        prepaySettings.classList.toggle('hidden', !e.target.checked);
+        // NOTE: leg-bal-prepay and leg-int-orig are both managed inside runCalculator()
+        // based on whether actual prepayments exist / cause real time savings, to avoid
+        // showing a legend entry for lines that haven't been drawn yet.
+        updateMaxPrepayMonth(); runCalculator();
+    });
+
+    compareCheck.addEventListener('change', (e) => {
+        document.getElementById('compare-settings').classList.toggle('hidden', !e.target.checked);
+        document.querySelectorAll('.diff-container').forEach(el => el.classList.toggle('hidden', !e.target.checked));
+        document.getElementById('leg-bal-2').classList.toggle('hidden', !e.target.checked);
+        document.getElementById('leg-int-2').classList.toggle('hidden', !e.target.checked);
+        runCalculator();
+    });
+
+    Array.from(compRadios).forEach(radio => {
+        radio.addEventListener('change', (e) => {
+            if(e.target.value === 'rate') { compareRateGroup.classList.remove('hidden'); compareYearsGroup.classList.add('hidden'); } 
+            else { compareRateGroup.classList.add('hidden'); compareYearsGroup.classList.remove('hidden'); }
+            runCalculator();
+        });
+    });
+
+    function updateMaxPrepayMonth() {
+        const totalMonths = (parseInt(years1In.value) * 12) + parseInt(months1In.value);
+        document.querySelectorAll('.prepay-month').forEach(input => {
+            input.max = totalMonths - 1;
+            // Clamp any existing value that now exceeds the new maximum
+            if (parseInt(input.value) > totalMonths - 1) {
+                input.value = totalMonths - 1;
+            }
+        });
+    }
+
+    function updateLabels() {
+        document.getElementById('rate1-val').innerText = parseFloat(rate1In.value).toFixed(2) + '%';
+        document.getElementById('years1-val').innerText = years1In.value + ' Yrs';
+        document.getElementById('months1-val').innerText = months1In.value + ' Mos';
+        document.getElementById('rate2-val').innerText = parseFloat(rate2In.value).toFixed(2) + '%';
+        document.getElementById('years2-val').innerText = years2In.value + ' Yrs';
+        document.getElementById('months2-val').innerText = months2In.value + ' Mos';
+    }
+
+    // 5. Math Logic
+    function getEffectiveMonthlyRate(annualRate, frequency) {
+        const R = annualRate / 100;
+        switch(frequency) {
+            case 'monthly': return R / 12;
+            case 'quarterly': return Math.pow(1 + R/4, 4/12) - 1;
+            case 'half-yearly': return Math.pow(1 + R/2, 2/12) - 1;
+            case 'yearly': return Math.pow(1 + R, 1/12) - 1;
+            default: return R / 12;
+        }
+    }
+
+    function calculateData(P, annualRate, freq, totalOriginalMonths, applyPrepay) {
+        const r = getEffectiveMonthlyRate(annualRate, freq);
+        let originalEmi = 0;
+        
+        if (totalOriginalMonths <= 0 || P <= 0) return { emi: 0, totalInterest: 0, totalPaid: 0, dataPoints: [], n: 0, actualMonths: 0 };
+        if (r === 0) { originalEmi = P / totalOriginalMonths; } 
+        else { originalEmi = P * r * (Math.pow(1 + r, totalOriginalMonths)) / (Math.pow(1 + r, totalOriginalMonths) - 1); }
+        
+        let prepaymentsMap = {};
+        if (applyPrepay && prepayCheck.checked) {
+            for(let i=1; i<=10; i++) {
+                let amt = parseInt(document.getElementById(`prepay-amt-${i}`).dataset.value, 10) || 0;
+                let m = parseInt(document.getElementById(`prepay-month-${i}`).value, 10) || 0;
+                if(amt > 0 && m > 0) prepaymentsMap[m] = (prepaymentsMap[m] || 0) + amt;
+            }
+        }
+
+        let dataPoints = [];
+        let balance = P;
+        let cumulativeInterest = 0;
+        dataPoints.push({ month: 0, balance: balance, interest: 0, lumpSumDrop: false });
+
+        let actualMonths = totalOriginalMonths;
+
+        for (let m = 1; m <= totalOriginalMonths; m++) {
+            let interestForMonth = balance * r;
+            // Guard: floating-point rounding can make interest slightly exceed EMI;
+            // clamping to 0 prevents the balance from silently growing.
+            let normalPrincipalPaid = Math.max(0, originalEmi - interestForMonth);
+            let balanceBeforeDrop = balance - normalPrincipalPaid; 
+            
+            let principalPaid = normalPrincipalPaid;
+            let isLumpSumMonth = false;
+
+            if (prepaymentsMap[m]) {
+                principalPaid += prepaymentsMap[m];
+                isLumpSumMonth = true;
+            }
+
+            if (principalPaid > balance) {
+                principalPaid = balance; 
+            }
+
+            balance -= principalPaid;
+            cumulativeInterest += interestForMonth;
+
+            dataPoints.push({ 
+                month: m, 
+                balance: Math.max(0, balance), 
+                balanceBeforeDrop: Math.max(0, balanceBeforeDrop), 
+                interest: cumulativeInterest,
+                lumpSumDrop: isLumpSumMonth 
+            });
+
+            if (balance <= 0.01) {
+                actualMonths = m;
+                break; 
+            }
+        }
+        
+        const totalPaid = P + cumulativeInterest; 
+        return { emi: originalEmi, totalInterest: cumulativeInterest, totalPaid, dataPoints, n: totalOriginalMonths, actualMonths };
+    }
+
+    // 6. Graph Drawing Logic
+    function drawGraph(ctx, canvas, scen1, scen2, baseScen, isComparing, key, color1, color2) {
+        const dpr = window.devicePixelRatio || 1;
+        const cssWidth  = canvas.width  / dpr;   // actual displayed width in CSS pixels
+        const cssHeight = canvas.height / dpr;    // actual displayed height in CSS pixels
+        // Use CSS pixel dimensions here — after setTransform(dpr,...) all coords are CSS pixels
+        ctx.clearRect(0, 0, cssWidth, cssHeight);
+        
+        // Increased padBottom to 55 to fit the 2-line labels (Months + Years)
+        const padLeft = 110, padBottom = 55, padRight = 35, padTop = 20;
+        const width  = cssWidth  - padLeft - padRight;
+        const height = cssHeight - padTop  - padBottom;
+
+        const maxScaleMonths = isComparing ? Math.max(scen1.n, scen2.n) : scen1.n;
+        if(maxScaleMonths === 0) return;
+
+        // Ensure maxMoney accounts for baseScen (which is higher than scen1 if prepayments happened)
+        // BUG FIX: dataset.value returns a string; parse it to avoid silent coercion errors
+        let maxMoney = key === 'balance' ? parseInt(document.getElementById('amount').dataset.value, 10) : Math.max(scen1.totalInterest, baseScen.totalInterest);
+        // BUG FIX: Only compare against scen2.totalInterest for the interest graph.
+        // For the balance graph, maxMoney is correctly the loan amount (P) — comparing it against
+        // scen2.totalInterest (an unrelated figure) was logically wrong, even if harmless in practice.
+        if (isComparing && scen2 && key === 'interest') maxMoney = Math.max(maxMoney, scen2.totalInterest);
+        maxMoney = Math.max(maxMoney, 100);
+
+        ctx.beginPath(); ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1; ctx.font = '11px sans-serif'; ctx.fillStyle = '#64748b'; ctx.textAlign = 'right';
+
+        // Y-Axis
+        for (let i = 0; i <= 4; i++) {
+            const yVal = maxMoney * (i / 4);
+            const yPos = padTop + height - (height * (i / 4));
+            ctx.moveTo(padLeft - 5, yPos); ctx.lineTo(padLeft + width, yPos);
+            ctx.fillText(currencyFormatter.format(yVal), padLeft - 10, yPos + 4);
+        }
+        ctx.stroke();
+
+        // Line drawing helper
+        function plotLine(data, color, dashed, drawLumpSumMark) {
+            ctx.beginPath(); ctx.strokeStyle = color; ctx.lineWidth = dashed ? 2.5 : 3.5;
+            if (dashed) ctx.setLineDash([8, 6]); else ctx.setLineDash([]);
+            
+            for (let i = 0; i < data.length; i++) {
+                const xPos = padLeft + (width * (data[i].month / maxScaleMonths));
+                const yPos = padTop + height - (height * (data[i][key] / maxMoney));
+                
+                if (i === 0) ctx.moveTo(xPos, yPos);
+                else ctx.lineTo(xPos, yPos);
+
+                if (drawLumpSumMark && data[i].lumpSumDrop && key === 'balance') {
+                    ctx.stroke(); 
+                    ctx.beginPath(); ctx.setLineDash([2, 4]); ctx.strokeStyle = '#d97706';
+                    const prevY = padTop + height - (height * (data[i].balanceBeforeDrop / maxMoney));
+                    ctx.moveTo(xPos, prevY); ctx.lineTo(xPos, yPos);
+                    ctx.stroke();
+                    ctx.beginPath(); ctx.setLineDash([]); ctx.strokeStyle = color; ctx.moveTo(xPos, yPos);
+                }
+            }
+            ctx.stroke(); ctx.setLineDash([]); 
+        }
+
+        // Draw comparing scenarios first (in background)
+        if (isComparing && scen2) plotLine(scen2.dataPoints, color2, true, false); 
+        
+        // If Prepayment active, draw the base line to show the difference
+        if (scen1.actualMonths < scen1.n) {
+            if (key === 'interest') {
+                plotLine(baseScen.dataPoints, '#94a3b8', true, false); // Grey dashed for original interest
+            }
+        }
+
+        // Draw main scenario 1
+        plotLine(scen1.dataPoints, color1, false, true); 
+
+        // -------------------------
+        // CUSTOM X-AXIS & SAVINGS MARKERS
+        // -------------------------
+        ctx.beginPath(); ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1; ctx.textAlign = 'center'; ctx.fillStyle = '#64748b';
+
+        // Check if prepayment forced early finish
+        if (scen1.actualMonths < scen1.n && key === 'balance') {
+            // Draw regular year tick marks first so the scale is readable
+            ctx.beginPath();
+            ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+            ctx.fillStyle = '#94a3b8'; ctx.font = '10px sans-serif'; ctx.textAlign = 'center';
+            for (let m = 12; m <= maxScaleMonths; m += 12) {
+                // Skip ticks that would collide with the New/Old End labels (within 18px)
+                const xPos = padLeft + (width * (m / maxScaleMonths));
+                const nxPos = padLeft + (width * (scen1.actualMonths / maxScaleMonths));
+                const oxPos = padLeft + (width * (scen1.n / maxScaleMonths));
+                if (Math.abs(xPos - nxPos) < 18 || Math.abs(xPos - oxPos) < 18) continue;
+                ctx.moveTo(xPos, padTop + height); ctx.lineTo(xPos, padTop + height + 4);
+                ctx.fillText((m / 12) + 'Y', xPos, padTop + height + 15);
+            }
+            ctx.stroke(); // flush year ticks
+
+            // New End (After Prepay) — amber colour
+            ctx.beginPath();
+            ctx.strokeStyle = '#d97706'; ctx.lineWidth = 1;
+            let nx = padLeft + (width * (scen1.actualMonths / maxScaleMonths));
+            ctx.fillStyle = '#d97706'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+            ctx.moveTo(nx, padTop + height); ctx.lineTo(nx, padTop + height + 6);
+            ctx.stroke(); // flush New End tick
+            ctx.fillText(`New End: ${scen1.actualMonths}m`, nx, padTop + height + 20);
+            ctx.fillText(`(${formatYM(scen1.actualMonths)})`, nx, padTop + height + 34);
+
+            // Old End (Before Prepay) — dark grey colour
+            ctx.beginPath();
+            ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1;
+            let ox = padLeft + (width * (scen1.n / maxScaleMonths));
+            // Ensure label doesn't overflow off the right edge of canvas
+            ctx.textAlign = (ox > cssWidth - 40) ? 'right' : 'center';
+            ctx.fillStyle = '#64748b'; ctx.font = '11px sans-serif';
+            ctx.moveTo(ox, padTop + height); ctx.lineTo(ox, padTop + height + 6);
+            ctx.stroke(); // flush Old End tick
+            ctx.fillText(`Orig End: ${scen1.n}m`, ox, padTop + height + 20);
+            ctx.fillText(`(${formatYM(scen1.n)})`, ox, padTop + height + 34);
+
+            // Revert alignment
+            ctx.textAlign = 'center';
+        }
+        else {
+            // Standard X-Axis for regular loans or Interest Graph
+            ctx.beginPath();
+            ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+            for (let m = 0; m <= maxScaleMonths; m++) {
+                const xPos = padLeft + (width * (m / maxScaleMonths));
+                const yPos = padTop + height;
+                ctx.moveTo(xPos, yPos);
+                if (m % 12 === 0 && m !== 0) {
+                    ctx.lineTo(xPos, yPos + 6); ctx.fillText((m/12) + 'Y', xPos, yPos + 18);
+                } 
+                else if (maxScaleMonths <= 36 && m > 0) {
+                    ctx.lineTo(xPos, yPos + 4); if(m % 3 === 0) ctx.fillText(m + 'm', xPos, yPos + 18);
+                } 
+                else { ctx.lineTo(xPos, yPos + 2); }
+            }
+            ctx.stroke(); // flush all standard year ticks
+        }
+
+        // -------------------------
+        // INTEREST SAVINGS TEXT
+        // -------------------------
+        if (scen1.actualMonths < scen1.n && key === 'interest') {
+            let savedAmt = baseScen.totalInterest - scen1.totalInterest;
+            let ox = padLeft + (width * (scen1.n / maxScaleMonths));
+            let oy = padTop + height - (height * (baseScen.totalInterest / maxMoney)); // End of original line
+            
+            ctx.textAlign = (ox > cssWidth - 50) ? 'right' : 'center';
+            ctx.fillStyle = '#16a34a'; // Bold Green
+            ctx.font = 'bold 12px sans-serif';
+            
+            // BUG FIX: oy always equals padTop for the interest graph (since maxMoney === baseScen.totalInterest),
+            // so oy-10 = padTop-10 which is above the graph's top boundary. Clamp to keep text inside.
+            const textY = Math.max(padTop + 25, oy - 10);
+            ctx.fillText(`Saved: ${currencyFormatter.format(savedAmt)}`, ox - 5, textY);
+        }
+    }
+
+    function getFullDiffHTML(v1, v2, labelPrefix) {
+        const diff = v1 - v2; 
+        let diffBadge = '';
+        if (Math.abs(diff) > 1) {
+            diffBadge = diff > 0 
+                ? `<span class="diff-text diff-save">Saves ${currencyFormatter.format(Math.abs(diff))}</span>`
+                : `<span class="diff-text diff-cost">Costs ${currencyFormatter.format(Math.abs(diff))} extra</span>`;
+        } else {
+            diffBadge = `<span class="diff-text" style="background:#f1f5f9; color:#475569;">Exact match</span>`;
+        }
+        return `<div class="opt2-total">Opt 2: ${currencyFormatter.format(v2)} ${labelPrefix}</div> ${diffBadge}`;
+    }
+
+    function runCalculator() {
+        // Guard: canvases aren't ready until initCanvases() fires on page load.
+        // Input events can theoretically fire before that on slow connections — bail safely.
+        if (!ctxBal || !ctxInt) return;
+        updateMaxPrepayMonth(); updateLabels();
+        
+        const P = parseInt(amountIn.dataset.value, 10) || 0;
+        const r1 = parseFloat(rate1In.value), f1 = freq1In.value, n1 = (parseInt(years1In.value) * 12) + parseInt(months1In.value);
+        
+        const isComparing = compareCheck.checked;
+        const compType = document.querySelector('input[name="compType"]:checked').value;
+        let r2 = r1, n2 = n1;
+        if(isComparing) {
+            compType === 'rate' ? r2 = parseFloat(rate2In.value) : n2 = (parseInt(years2In.value) * 12) + parseInt(months2In.value);
+        }
+
+        // baseScen represents Scenario 1 BEFORE any lump sums
+        const baseScen = calculateData(P, r1, f1, n1, false); 
+        // scen1 represents the actual loan WITH lump sums
+        const scen1 = calculateData(P, r1, f1, n1, true); 
+        const scen2 = isComparing ? calculateData(P, r2, f1, n2, false) : null;
+
+        document.getElementById('stat-emi').innerText = currencyFormatter.format(scen1.emi);
+        document.getElementById('stat-interest').innerText = currencyFormatter.format(scen1.totalInterest);
+        document.getElementById('stat-total').innerText = currencyFormatter.format(scen1.totalPaid);
+        document.getElementById('stat-breakdown').innerText = `${currencyFormatter.format(P)} (Loan) + ${currencyFormatter.format(scen1.totalInterest)} (Interest)`;
+
+        // BUG FIX: Show "Original Interest" legend only when prepayments actually shorten the loan.
+        // Previously it appeared whenever the prepay checkbox was ticked — showing a legend entry
+        // for a dashed grey line that isn't drawn on the graph until time savings actually occur.
+        const hasTimeSaving = prepayCheck.checked && scen1.actualMonths < scen1.n;
+        document.getElementById('leg-int-orig').classList.toggle('hidden', !hasTimeSaving);
+
+        // BUG FIX: Show "Lump Sum Drops" legend only when at least one prepayment (with both
+        // an amount AND a month number filled) has actually been applied and produces a visible
+        // drop on the balance chart. Previously it appeared the moment the checkbox was ticked.
+        const hasActualDrops = scen1.dataPoints.some(dp => dp.lumpSumDrop);
+        document.getElementById('leg-bal-prepay').classList.toggle('hidden', !hasActualDrops);
+
+        const timeBadge = document.getElementById('time-saved-badge');
+        if (hasTimeSaving) {
+            const savedMonths = scen1.n - scen1.actualMonths;
+            let timeStr = formatYM(savedMonths);
+            timeBadge.innerText = `Prepayments finish loan ${timeStr} early!`;
+            timeBadge.classList.remove('hidden');
+        } else { timeBadge.classList.add('hidden'); }
+
+        if (isComparing && scen2) {
+            document.getElementById('diff-emi').innerHTML = getFullDiffHTML(scen1.emi, scen2.emi, '/mo');
+            document.getElementById('diff-interest').innerHTML = getFullDiffHTML(scen1.totalInterest, scen2.totalInterest, 'Int.');
+            document.getElementById('diff-total').innerHTML = getFullDiffHTML(scen1.totalPaid, scen2.totalPaid, 'Total');
+        }
+
+        // Pass baseScen into drawGraph so it can plot the "Original" lines
+        drawGraph(ctxBal, canvasBal, scen1, scen2, baseScen, isComparing, 'balance', '#0284c7', '#0ea5e9');
+        drawGraph(ctxInt, canvasInt, scen1, scen2, baseScen, isComparing, 'interest', '#e11d48', '#fb7185');
+    }
+
+    [years1In, months1In].forEach(el => el.addEventListener('input', () => { updateMaxPrepayMonth(); runCalculator(); }));
+    [rate1In, freq1In, rate2In, years2In, months2In].forEach(el => el.addEventListener('input', runCalculator));
+    // NOTE: initial runCalculator() is called inside the window 'load' event above
+</script>
+
+</body>
+</html>
